@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HouseHunting - Landlord Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background: #102a43;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logout {
+            background: #dc3545;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #102a43;
+            margin-bottom: 8px;
+        }
+
+        .summary {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        .summary-card h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .summary-card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #102a43;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        .section h2 {
+            color: #102a43;
+            margin-bottom: 20px;
+        }
+
+        .property-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .property-card h3 {
+            color: #102a43;
+            margin-bottom: 12px;
+        }
+
+        .property-card p {
+            margin: 8px 0;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .pending {
+            color: #d97706;
+        }
+
+        .approved {
+            color: #198754;
+        }
+
+        .rejected {
+            color: #dc3545;
+        }
+
+        .delete-button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .add-button {
+            display: inline-block;
+            background: #198754;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        #message {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* VIEWING REQUESTS SECTION */
+
+#viewingRequestsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.viewing-request-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e0e5ec;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    line-height: 1.8;
+}
+
+.viewing-request-card p {
+    margin: 8px 0;
+    color: #444;
+    font-size: 14px;
+}
+
+.viewing-request-card strong {
+    color: #172b4d;
+}
+
+.viewing-request-card button {
+    padding: 9px 18px;
+    margin: 12px 8px 0 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+.viewing-request-card button:first-of-type {
+    background: #198754;
+}
+
+.viewing-request-card button:last-of-type {
+    background: #dc3545;
+}
+
+.viewing-request-card button:hover {
+    opacity: 0.85;
+}
+
+.request-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    background: #e8f1ff;
+    color: #174ea6;
+}
+/* PROPERTY CARD BUTTON LAYOUT */
+
+.property-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.property-card button {
+    width: 180px;
+    max-width: 100%;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    align-self: flex-start;
+}
+
+.property-card .edit-button {
+    background: #0d6efd;
+    color: white;
+}
+
+.property-card .delete-button {
+    background: #dc3545;
+    color: white;
+}
+
+.property-card button:hover {
+    opacity: 0.85;
+}
+
+.property-card select {
+    width: 180px;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>HouseHunting.com | Landlord</h2>
+    <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Landlord Dashboard</h1>
+        <p>Welcome! Manage your property listings here.</p>
+    </div>
+
+    <a href="index.html" class="add-button">
+        + Add New Property
+    </a>
+
+    <div class="summary">
+
+        <div class="summary-card">
+            <h3>Total Properties</h3>
+            <p id="totalCount">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Pending</h3>
+            <p id="pendingCount">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Approved</h3>
+            <p id="approvedCount">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Rejected</h3>
+            <p id="rejectedCount">0</p>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>My Properties</h2>
+
+        <p id="message">Loading your properties...</p>
+
+        <div id="propertyList"></div>
+
+    </div>
+
+</div>
+
+<section class="dashboard-section">
+    <h2>Viewing Requests</h2>
+    <div id="viewingRequestsContainer">
+        <p>Loading viewing requests...</p>
+    </div>
+</section>
+
+<script>
+
+const API_URL = "http://localhost:5000/api";
+
+function logout() {
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("userRole");
+    localStorage.removeItem("userName");
+
+    window.location.href = "index.html";
+}
+
+// Check landlord login
+const token = localStorage.getItem("token");
+const role = localStorage.getItem("userRole");
+
+if (!token || role !== "landlord") {
+
+    alert("Please log in using your landlord account.");
+
+    window.location.href = "index.html";
+
+}
+
+// Load landlord properties
+async function loadMyProperties() {
+
+    const message = document.getElementById("message");
+    const propertyList = document.getElementById("propertyList");
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/properties/mine",
+            {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not load your properties.");
+        }
+
+        const properties = Array.isArray(data)
+            ? data
+            : data.properties || data.data || [];
+
+        document.getElementById("totalCount").textContent =
+            properties.length;
+
+        document.getElementById("pendingCount").textContent =
+            properties.filter(p => p.approval_status === "Pending").length;
+
+        document.getElementById("approvedCount").textContent =
+            properties.filter(p => p.approval_status === "Approved").length;
+
+        document.getElementById("rejectedCount").textContent =
+            properties.filter(p => p.approval_status === "Rejected").length;
+
+        propertyList.innerHTML = "";
+
+        if (properties.length === 0) {
+
+            message.textContent = "You have not listed any properties yet.";
+
+            return;
+        }
+
+        message.textContent = "Your property listings:";
+
+properties.forEach(property => {
+
+    const card = document.createElement("div");
+    card.className = "property-card";
+
+    const title = document.createElement("h3");
+    title.textContent = property.property_name;
+
+    const details = document.createElement("p");
+    details.textContent =
+        "Location: " + property.location +
+        " | Type: " + property.property_type;
+
+    const price = document.createElement("p");
+    price.textContent =
+        "Monthly Rent: KSh " +
+        Number(property.price).toLocaleString();
+
+    const status = document.createElement("p");
+    status.className = "status";
+
+    const approval = property.approval_status || "Pending";
+    status.textContent = "Approval Status: " + approval;
+    status.classList.add(approval.toLowerCase());
+
+    // AVAILABILITY CONTROLS
+    const availabilityLabel = document.createElement("p");
+    availabilityLabel.textContent = "Property Availability:";
+
+    const availabilitySelect = document.createElement("select");
+
+    const availableOption = document.createElement("option");
+    availableOption.value = "Available";
+    availableOption.textContent = "Available";
+
+    const occupiedOption = document.createElement("option");
+    occupiedOption.value = "Occupied";
+    occupiedOption.textContent = "Occupied";
+
+    availabilitySelect.append(availableOption, occupiedOption);
+
+    availabilitySelect.value =
+        property.availability === "Occupied" ? "Occupied" : "Available";
+
+    const availabilityButton = document.createElement("button");
+    availabilityButton.textContent = "Update Availability";
+
+    availabilityButton.onclick = function() {
+        updatePropertyAvailability(
+            property.property_id,
+            availabilitySelect.value
+        );
+    };
+
+    // EDIT BUTTON
+    const editButton = document.createElement("button");
+    editButton.className = "edit-button";
+    editButton.textContent = "Edit Property";
+
+    editButton.onclick = function() {
+        editProperty(property);
+    };
+
+    // DELETE BUTTON
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-button";
+    deleteButton.textContent = "Delete Property";
+
+    deleteButton.onclick = function() {
+        deleteProperty(property.property_id);
+    };
+
+    // MEDIA UPLOAD CONTROLS
+    const mediaLabel = document.createElement("label");
+    mediaLabel.textContent = "Upload Property Photos/Videos:";
+
+    const mediaInput = document.createElement("input");
+    mediaInput.type = "file";
+    mediaInput.accept = "image/*,video/*";
+    mediaInput.multiple = true;
+
+    const uploadButton = document.createElement("button");
+    uploadButton.textContent = "Upload Media";
+    uploadButton.className = "edit-button";
+
+    uploadButton.onclick = function() {
+        uploadPropertyMedia(property.property_id, mediaInput);
+    };
+
+    // PROPERTY PHOTO GALLERY
+    const galleryTitle = document.createElement("h4");
+    galleryTitle.textContent = "Property Photos - Choose Cover Photo";
+
+    const landlordMediaGallery = document.createElement("div");
+    landlordMediaGallery.className = "landlord-media-gallery";
+
+    // Load uploaded photos
+    loadLandlordPropertyMedia(
+        property.property_id,
+        landlordMediaGallery
+    );
+
+    // 3D MODEL UPLOAD CONTROLS
+    const modelLabel = document.createElement("label");
+    modelLabel.textContent = "Upload Property 3D Model:";
+
+    const modelInput = document.createElement("input");
+    modelInput.type = "file";
+    modelInput.accept = ".glb,.gltf";
+
+    const modelButton = document.createElement("button");
+    modelButton.textContent = "Upload 3D Model";
+    modelButton.className = "edit-button";
+
+    modelButton.onclick = function() {
+        uploadProperty3DModel(property.property_id, modelInput);
+    };
+
+    card.append(
+        title,
+        details,
+        price,
+        status,
+        availabilityLabel,
+        availabilitySelect,
+        availabilityButton,
+        mediaLabel,
+        mediaInput,
+        uploadButton,
+        galleryTitle,
+        landlordMediaGallery,
+        modelLabel,
+        modelInput,
+        modelButton,
+        editButton,
+        deleteButton
+    );
+
+    propertyList.appendChild(card);
+
+}); 
+
+} catch (error) {
+
+    message.textContent = error.message;
+
+}
+
+}
+
+// LOAD LANDLORD PROPERTY PHOTOS
+async function loadLandlordPropertyMedia(propertyId, gallery) {
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/properties/" + propertyId + "/media"
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not load photos.");
+        }
+
+        gallery.innerHTML = "";
+
+        const photos = data.media.filter(function(item) {
+            return item.media_type === "image";
+        });
+
+        if (photos.length === 0) {
+            gallery.textContent = "No photos uploaded yet.";
+            return;
+        }
+
+        photos.forEach(function(photo) {
+
+            const photoBox = document.createElement("div");
+            photoBox.className = "landlord-photo";
+
+            const image = document.createElement("img");
+            image.src = "http://localhost:5000" + photo.file_path;
+            image.alt = "Property photo";
+
+            image.style.width = "150px";
+            image.style.height = "110px";
+            image.style.objectFit = "cover";
+
+            const coverButton = document.createElement("button");
+
+            if (Number(photo.is_cover) === 1) {
+                coverButton.textContent = "Current Cover Photo";
+                coverButton.disabled = true;
+            } else {
+                coverButton.textContent = "Set as Cover Photo";
+                coverButton.className = "edit-button";
+
+                coverButton.onclick = async function() {
+
+                    try {
+
+                        const updateResponse = await fetch(
+                            API_URL + "/properties/" +
+                            propertyId + "/media/" +
+                            photo.media_id + "/cover",
+                            {
+                                method: "PATCH",
+                                headers: {
+                                    "Authorization": "Bearer " + token
+                                }
+                            }
+                        );
+
+                        const result = await updateResponse.json();
+
+                        if (!updateResponse.ok) {
+                            throw new Error(result.message);
+                        }
+
+                        alert("Cover photo updated successfully!");
+
+                        loadLandlordPropertyMedia(
+                            propertyId,
+                            gallery
+                        );
+
+                    } catch (error) {
+
+                        alert(error.message);
+
+                    }
+                };
+            }
+
+            // DELETE PHOTO BUTTON
+const deleteButton = document.createElement("button");
+
+deleteButton.textContent = "Delete Photo";
+deleteButton.style.backgroundColor = "#dc3545";
+deleteButton.style.color = "white";
+deleteButton.style.border = "none";
+deleteButton.style.padding = "8px 12px";
+deleteButton.style.marginTop = "8px";
+deleteButton.style.borderRadius = "5px";
+deleteButton.style.cursor = "pointer";
+
+deleteButton.onclick = async function() {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this photo?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+
+        const deleteResponse = await fetch(
+            API_URL + "/properties/" +
+            propertyId + "/media/" +
+            photo.media_id,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const result = await deleteResponse.json();
+
+        if (!deleteResponse.ok) {
+            throw new Error(result.message);
+        }
+
+        alert("Photo deleted successfully!");
+
+        loadLandlordPropertyMedia(
+            propertyId,
+            gallery
+        );
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+};
+
+photoBox.append(image, coverButton, deleteButton);
+gallery.appendChild(photoBox);
+
+        });
+
+    } catch (error) {
+
+        console.error("Gallery error:", error);
+        gallery.textContent = "Could not load property photos.";
+
+    }
+}
+
+// DELETE PROPERTY
+async function deleteProperty(propertyId) {
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this property?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/properties/" + propertyId,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not delete property.");
+        }
+
+        alert(data.message || "Property deleted successfully.");
+
+        loadMyProperties();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+// EDIT PROPERTY
+async function editProperty(property) {
+
+    const name = prompt("Enter property name:", property.property_name);
+    if (name === null) return;
+
+    const location = prompt("Enter location:", property.location);
+    if (location === null) return;
+
+    const type = prompt("Enter property type:", property.property_type);
+    if (type === null) return;
+
+    const price = prompt("Enter monthly rent:", property.price);
+    if (price === null) return;
+
+    const description = prompt(
+        "Enter property description:",
+        property.description || ""
+    );
+    if (description === null) return;
+
+    if (!name.trim() || !location.trim() || !type.trim()) {
+        alert("Please fill in all required details.");
+        return;
+    }
+
+    if (
+        price.trim() === "" ||
+        !Number.isFinite(Number(price)) ||
+        Number(price) <= 0
+    ) {
+        alert("Please enter a valid monthly rent.");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/properties/" + property.property_id,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify({
+                    property_name: name.trim(),
+                    location: location.trim(),
+                    property_type: type.trim(),
+                    price: Number(price),
+                    description: description.trim()
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not update property.");
+        }
+
+        alert("Property updated successfully!");
+
+        loadMyProperties();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+async function updatePropertyAvailability(propertyId, availability) {
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/properties/" + propertyId + "/availability",
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify({
+                    availability: availability
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not update availability.");
+        }
+
+        alert("Property availability updated to " + availability + "!");
+
+        loadMyProperties();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+}
+// =====================================
+// UPLOAD PROPERTY PHOTOS AND VIDEOS
+// =====================================
+
+async function uploadPropertyMedia(propertyId, mediaInput) {
+
+    const files = mediaInput.files;
+
+    if (!files || files.length === 0) {
+        alert("Please select photos or videos first.");
+        return;
+    }
+
+    if (files.length > 10) {
+        alert("You can upload a maximum of 10 files at a time.");
+        return;
+    }
+
+    const formData = new FormData();
+
+    for (let i = 0; i < files.length; i++) {
+        formData.append("media", files[i]);
+    }
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/properties/" + propertyId + "/media",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + token
+                },
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Media upload failed.");
+        }
+
+        alert(data.message);
+
+        mediaInput.value = "";
+
+    } catch (error) {
+
+        console.error("Media upload error:", error);
+        alert(error.message);
+
+    }
+}
+if (token && role === "landlord") {
+    loadMyProperties();
+}
+
+// =====================================
+// UPLOAD PROPERTY 3D MODEL
+// =====================================
+
+async function uploadProperty3DModel(propertyId, modelInput) {
+
+    const file = modelInput.files[0];
+
+    if (!file) {
+        alert("Please select a 3D model first.");
+        return;
+    }
+
+    const fileName = file.name.toLowerCase();
+
+    if (!fileName.endsWith(".glb") &&
+        !fileName.endsWith(".gltf")) {
+
+        alert("Please select a GLB or GLTF file.");
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("model", file);
+    formData.append("model_name", file.name);
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/properties/" + propertyId + "/3d-models",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + token
+                },
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "3D model upload failed.");
+        }
+
+        alert(data.message);
+
+        modelInput.value = "";
+
+    } catch (error) {
+
+        console.error("3D model upload error:", error);
+        alert(error.message);
+
+    }
+}
+// =====================================
+// LOAD LANDLORD VIEWING REQUESTS
+// =====================================
+
+async function loadViewingRequests() {
+
+    const container = document.getElementById("viewingRequestsContainer");
+
+    const token = localStorage.getItem("token");
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/properties/viewing-requests/landlord",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const requests = await response.json();
+
+        if (!response.ok) {
+            throw new Error(requests.message || "Failed to load requests");
+        }
+
+        container.innerHTML = "";
+
+        if (requests.length === 0) {
+            container.textContent = "No viewing requests yet.";
+            return;
+        }
+
+        requests.forEach(function(request) {
+
+            const card = document.createElement("div");
+            card.className = "viewing-request-card";
+
+            const details = document.createElement("div");
+
+function addDetail(label, value) {
+    const paragraph = document.createElement("p");
+    const strong = document.createElement("strong");
+
+    strong.textContent = label + ": ";
+
+    paragraph.appendChild(strong);
+    paragraph.appendChild(document.createTextNode(value || "Not provided"));
+
+    details.appendChild(paragraph);
+}
+
+addDetail("Property", request.property_name);
+addDetail("Client", request.client_name);
+addDetail("Phone", request.phone);
+addDetail("Requested Date", request.requested_date);
+addDetail("Message", request.message);
+
+const statusParagraph = document.createElement("p");
+const statusLabel = document.createElement("strong");
+
+statusLabel.textContent = "Status: ";
+
+const statusBadge = document.createElement("span");
+statusBadge.className = "request-status";
+statusBadge.textContent = request.request_status;
+
+statusParagraph.appendChild(statusLabel);
+statusParagraph.appendChild(statusBadge);
+
+details.appendChild(statusParagraph);
+
+card.appendChild(details);
+
+            if (request.request_status === "Pending") {
+
+                const acceptButton = document.createElement("button");
+                acceptButton.textContent = "Accept";
+                acceptButton.onclick = function() {
+                    updateViewingRequest(request.request_id, "Accepted");
+                };
+
+                const rejectButton = document.createElement("button");
+                rejectButton.textContent = "Reject";
+                rejectButton.onclick = function() {
+                    updateViewingRequest(request.request_id, "Rejected");
+                };
+
+                card.appendChild(acceptButton);
+                card.appendChild(rejectButton);
+            }
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Viewing requests error:", error);
+        container.textContent = "Unable to load viewing requests: " + error.message;
+
+    }
+}
+
+
+// =====================================
+// ACCEPT OR REJECT VIEWING REQUEST
+// =====================================
+
+async function updateViewingRequest(requestId, status) {
+
+    const token = localStorage.getItem("token");
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/properties/viewing-requests/" + requestId + "/status",
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify({
+                    status: status
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not update request");
+        }
+
+        alert("Viewing request " + status + " successfully!");
+
+        loadViewingRequests();
+
+    } catch (error) {
+
+        console.error("Update request error:", error);
+        alert(error.message);
+
+    }
+}
+
+
+// LOAD REQUESTS WHEN DASHBOARD OPENS
+loadViewingRequests();
+
+</script>
+
+</body>
+</html>

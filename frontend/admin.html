@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HouseHunting - Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background: #102a43;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 22px;
+        }
+
+        .logout {
+            background: #e74c3c;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #102a43;
+            margin-bottom: 8px;
+        }
+
+        .summary {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 180px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        .summary-card h3 {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #102a43;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+            color: #102a43;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .property-card {
+            border: 1px solid #ddd;
+            padding: 18px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        .property-card h3 {
+            color: #102a43;
+            margin-bottom: 10px;
+        }
+
+        .property-card p {
+            margin: 7px 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .actions button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .approve {
+            background: #198754;
+        }
+
+        .reject {
+            background: #dc3545;
+        }
+
+        .status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .actions {
+                flex-wrap: wrap;
+            }
+        }
+        /* USER MANAGEMENT */
+
+#usersContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.user-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e0e5ec;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    line-height: 1.8;
+}
+
+.user-card p {
+    margin: 8px 0;
+    color: #444;
+    font-size: 14px;
+}
+
+.user-card strong {
+    color: #172b4d;
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>HouseHunting.com | Admin</h2>
+    <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Admin Dashboard</h1>
+        <p>Manage property submissions and approvals.</p>
+    </div>
+
+    <div class="summary">
+        <div class="summary-card">
+            <h3>Pending Properties</h3>
+            <p id="pendingCount">0</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Pending Property Approvals</h2>
+        <p class="message" id="message">Loading pending properties...</p>
+        <div id="pendingProperties"></div>
+    </div>
+
+</div>
+<!-- USER MANAGEMENT SECTION -->
+
+<section class="dashboard-section">
+    <h2>User Management</h2>
+
+    <div id="usersContainer">
+        <p>Loading registered users...</p>
+    </div>
+</section>
+
+<script>
+const API_URL = "http://localhost:5000/api";
+
+function getToken() {
+    return localStorage.getItem("token");
+}
+
+function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("userRole");
+    localStorage.removeItem("userName");
+    window.location.href = "index.html";
+}
+
+async function loadPendingProperties() {
+    const token = getToken();
+
+    if (!token) {
+        document.getElementById("message").textContent =
+            "Please log in as an administrator.";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            API_URL + "/properties/admin/pending",
+            {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not load properties.");
+        }
+
+        const properties = Array.isArray(data) ? data : data.properties || [];
+
+        document.getElementById("pendingCount").textContent =
+            properties.length;
+
+        const container = document.getElementById("pendingProperties");
+        container.innerHTML = "";
+
+        if (properties.length === 0) {
+            document.getElementById("message").textContent =
+                "There are no pending property submissions.";
+            return;
+        }
+
+        document.getElementById("message").textContent =
+            "Review each property before approving or rejecting it.";
+
+        properties.forEach(property => {
+            const card = document.createElement("div");
+            card.className = "property-card";
+
+            const title = document.createElement("h3");
+            title.textContent = property.property_name;
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Location: " + property.location +
+                " | Type: " + property.property_type +
+                " | Rent: KSh " + Number(property.price).toLocaleString();
+
+            const description = document.createElement("p");
+            description.textContent =
+                "Description: " + (property.description || "Not provided");
+
+            const status = document.createElement("p");
+            status.className = "status";
+            status.textContent = "Status: Pending";
+
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const approveButton = document.createElement("button");
+            approveButton.className = "approve";
+            approveButton.textContent = "Approve";
+            approveButton.onclick = () =>
+                updateApproval(property.property_id, "Approved");
+
+            const rejectButton = document.createElement("button");
+            rejectButton.className = "reject";
+            rejectButton.textContent = "Reject";
+            rejectButton.onclick = () =>
+                updateApproval(property.property_id, "Rejected");
+
+            actions.append(approveButton, rejectButton);
+            card.append(title, details, description, status, actions);
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        document.getElementById("message").textContent = error.message;
+    }
+}
+
+async function updateApproval(propertyId, status) {
+    const token = getToken();
+
+    if (!confirm("Are you sure you want to " + status.toLowerCase() + " this property?")) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            API_URL + "/properties/" + propertyId + "/approval",
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify({ status: status })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Approval update failed.");
+        }
+
+        alert(data.message || "Property " + status.toLowerCase() + " successfully.");
+        loadPendingProperties();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+loadPendingProperties();
+// =====================================
+// LOAD ALL REGISTERED USERS
+// =====================================
+
+async function loadUsers() {
+
+    const container = document.getElementById("usersContainer");
+    const token = localStorage.getItem("token");
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/properties/admin/users",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const users = await response.json();
+
+        if (!response.ok) {
+            throw new Error(users.message || "Failed to load users");
+        }
+
+        container.innerHTML = "";
+
+        if (users.length === 0) {
+            container.textContent = "No registered users found.";
+            return;
+        }
+
+        users.forEach(function(user) {
+
+            const card = document.createElement("div");
+            card.className = "user-card";
+
+            function addDetail(label, value) {
+                const paragraph = document.createElement("p");
+                const strong = document.createElement("strong");
+
+                strong.textContent = label + ": ";
+                paragraph.appendChild(strong);
+                paragraph.appendChild(
+                    document.createTextNode(value || "Not provided")
+                );
+
+                card.appendChild(paragraph);
+            }
+
+           addDetail("Name", user.full_name);
+addDetail("Email", user.email);
+addDetail("Phone", user.phone);
+addDetail("Role", user.role);
+
+// Add Delete button for clients and landlords
+if (user.role === "client" || user.role === "landlord") {
+
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "Delete User";
+    deleteButton.style.background = "#dc3545";
+    deleteButton.style.color = "white";
+    deleteButton.style.padding = "10px 18px";
+    deleteButton.style.border = "none";
+    deleteButton.style.borderRadius = "6px";
+    deleteButton.style.cursor = "pointer";
+
+    deleteButton.onclick = function() {
+        deleteUser(user.user_id, user.full_name);
+    };
+
+    card.appendChild(deleteButton);
+}
+
+container.appendChild(card);
+        });
+
+    } catch (error) {
+
+        console.error("Load users error:", error);
+        container.textContent = "Unable to load users: " + error.message;
+
+    }
+}
+
+// LOAD USERS WHEN ADMIN DASHBOARD OPENS
+loadUsers();
+async function deleteUser(userId, userName) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete " + userName + "?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    const token = localStorage.getItem("token");
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/properties/admin/users/" + userId,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to delete user");
+        }
+
+        alert("User deleted successfully!");
+
+        loadUsers();
+
+    } catch (error) {
+
+        console.error("Delete user error:", error);
+        alert(error.message);
+
+    }
+}
+</script>
+
+</body>
+</html>

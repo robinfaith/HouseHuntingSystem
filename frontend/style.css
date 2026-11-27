@@ -1,0 +1,1479 @@
+/* ==============================
+   GENERAL STYLES
+   ============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+
+/* ==============================
+   PROFESSIONAL NAVIGATION BAR
+   ============================== */
+
+header {
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: #176b87;
+    letter-spacing: -0.5px;
+    cursor: pointer;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: #19a7f5;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #176b87;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login-btn,
+.register-btn {
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.login-btn {
+    background: #ffffff;
+    border: 1.5px solid #176b87;
+    color: #176b87;
+}
+
+.login-btn:hover {
+    background: #eaf6fa;
+    transform: translateY(-2px);
+}
+
+.register-btn {
+    background: #176b87;
+    border: 1.5px solid #176b87;
+    color: #ffffff;
+}
+
+.register-btn:hover {
+    background: #104f66;
+    border-color: #104f66;
+    transform: translateY(-2px);
+}
+
+/* ===== Mobile Navbar ===== */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px 18px;
+        gap: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .nav-buttons {
+        justify-content: center;
+    }
+}
+
+/* ==============================
+   HERO SECTION
+   ============================== */
+
+.hero {
+    min-height: 450px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.55)
+    ),
+    url("https://images.unsplash.com/photo-1560185008-b033106af5c3")
+    center/cover;
+}
+
+.hero-content {
+    width: 90%;
+    max-width: 900px;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+/* ==============================
+   PROFESSIONAL PROPERTY SEARCH
+   ============================== */
+
+.search-box {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    max-width: 950px;
+    margin: 25px auto;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+    border: 1px solid #e5edf2;
+}
+
+.search-box input,
+.search-box select {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+
+    border: 1px solid #d5e0e7;
+    border-radius: 8px;
+
+    font-size: 15px;
+    color: #333333;
+    background: #ffffff;
+
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus,
+.search-box select:focus {
+    border-color: #176b87;
+    box-shadow: 0 0 0 3px rgba(23, 107, 135, 0.12);
+}
+
+.search-box button {
+    padding: 15px 28px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #176b87;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.search-box button:hover {
+    background: #104f66;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(23, 107, 135, 0.2);
+}
+
+/* ===== Mobile Search Box ===== */
+
+@media (max-width: 768px) {
+    .search-box {
+        flex-direction: column;
+        padding: 18px;
+        margin: 20px 15px;
+    }
+
+    .search-box input,
+    .search-box select,
+    .search-box button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* ==============================
+   PROPERTIES SECTION
+   ============================== */
+
+.properties {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 30px;
+    display:block;
+}
+
+.properties h2,
+.map-section h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    text-align: center;
+    color: #666;
+    margin-bottom: 35px;
+}
+
+.property-container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* ==============================
+   PROFESSIONAL PROPERTY CARDS
+   ============================== */
+
+.property-card {
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.09);
+
+    border: 1px solid #e8eef2;
+
+    transition: all 0.3s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.property-image {
+    height: 210px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(135deg, #dceff5, #b9dce8);
+
+    font-size: 75px;
+}
+
+.property-info {
+    padding: 22px;
+}
+
+.property-info h3 {
+    margin-bottom: 14px;
+    color: #176b87;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.property-info p {
+    margin-bottom: 10px;
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.price {
+    font-weight: 800;
+    color: #176b87;
+    font-size: 21px;
+    margin-top: 12px;
+}
+
+.view-button {
+    width: 100%;
+    padding: 13px;
+
+    margin-top: 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #176b87;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.view-button:hover {
+    background: #104f66;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(23, 107, 135, 0.2);
+}
+
+/* ===== Property Card Mobile Layout ===== */
+
+@media (max-width: 768px) {
+    .property-image {
+        height: 190px;
+    }
+
+    .property-info {
+        padding: 18px;
+    }
+
+    .property-info h3 {
+        font-size: 18px;
+    }
+}
+
+/* ============================
+   MAP SECTION
+============================ */
+
+.map-section {
+    padding: 60px 30px;
+    background-color: white;
+
+    text-align: center;
+}
+
+.map-section > p {
+    margin-bottom: 25px;
+    color: #666;
+}
+
+#map {
+    max-width: 1100px;
+    height: 400px;
+
+    margin: auto;
+
+    background-color: #e5e7eb;
+
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map-message {
+    font-size: 24px;
+    font-weight: bold;
+    color: #555;
+}
+
+.map-message small {
+    font-size: 14px;
+    font-weight: normal;
+}
+
+
+/* ==============================
+   FOOTER
+   ============================== */
+
+footer {
+    background-color: #123b4a;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 25px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+   ============================== */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .property-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==============================
+   SEARCH RESULTS
+   ============================== */
+
+.no-results {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    background-color: white;
+
+    padding: 50px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.no-results h3 {
+    color: #176b87;
+    margin-bottom: 10px;
+}
+
+.no-results p {
+    color: #666;
+}
+/* ========================================
+   PROPERTY DETAILS MODAL
+======================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.close-modal {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 30px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.modal-image {
+    height: 180px;
+    background: #e9ecef;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.modal-content h2 {
+    margin-bottom: 10px;
+    color: #1a237e;
+    font-size: 24px;
+    font-weight: bold;
+}
+.modal-content p {
+    margin: 10px 0;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.viewing-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.viewing-button:hover {
+    background: #0056b3;
+}
+
+#propertyMap {
+    width: 100%;
+    height: 250px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+/* ========================================
+   VIEWING REQUEST FORM
+======================================== */
+
+#viewingModal .modal-content {
+    max-width: 500px;
+}
+
+#viewingForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#viewingForm label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#viewingForm input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#viewingForm input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+#viewingMessage {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+/* ===== Improved Property Cards ===== */
+
+.property-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.property-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.property-image {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf3ff;
+    font-size: 70px;
+}
+
+.property-info {
+    padding: 20px;
+}
+
+.property-info h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.property-info p {
+    margin: 8px 0;
+}
+
+.property-info .price {
+    font-size: 19px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.view-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.view-button:hover {
+    background: #0056b3;
+}
+/* ===== Mobile Responsive Design ===== */
+
+@media (max-width: 768px) {
+
+    .property-container {
+        grid-template-columns: 1fr;
+    }
+
+    .properties {
+        padding: 40px 15px;
+    }
+
+    .property-card {
+        width: 100%;
+    }
+
+    .property-image {
+        height: 160px;
+    }
+
+    .property-info {
+        padding: 16px;
+    }
+
+    #map {
+        width: 100%;
+        height: 350px;
+    }
+
+    .modal-content {
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+/* ===== Property Image Design ===== */
+
+.property-image {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #eaf3ff, #d6e9ff);
+    font-size: 75px;
+    border-bottom: 1px solid #ddd;
+    position: relative;
+}
+
+
+/* ===== Improved Navigation Bar ===== */
+
+header {
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #007bff;
+}
+
+.login-btn,
+.register-btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.login-btn {
+    background: transparent;
+    border: 1px solid #007bff;
+    color: #007bff;
+}
+
+.login-btn:hover {
+    background: #007bff;
+    color: white;
+}
+
+.register-btn {
+    background: #007bff;
+    border: 1px solid #007bff;
+    color: white;
+}
+
+.register-btn:hover {
+    background: #0056b3;
+}
+/* ===== Improved About Section ===== */
+
+.about {
+    background: #f8f9fa;
+    padding: 60px 25px;
+    text-align: center;
+}
+
+.about h2 {
+    color: #17365d;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 850px;
+    margin: 12px auto;
+    line-height: 1.8;
+    color: #555;
+    font-size: 16px;
+}
+
+/* ===== Improved HouseHunting Footer ===== */
+
+.footer {
+    background: linear-gradient(135deg, #041d38, #073763);
+    color: #ffffff;
+    padding: 55px 8% 20px;
+    margin-top: 60px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 55px;
+}
+
+.footer-column h2 {
+    font-size: 27px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.footer-about h2 span {
+    color: #19a7f5;
+}
+
+.footer-column h3 {
+    font-size: 20px;
+    margin-bottom: 22px;
+    color: #19a7f5;
+}
+
+.footer-column p {
+    color: #d6e2ef;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.footer-links a {
+    color: #d6e2ef;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #19a7f5;
+    padding-left: 8px;
+}
+
+.footer-contact p {
+    margin-bottom: 12px;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #d6e2ef;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 5px 0;
+}
+
+/* ===== Responsive Footer ===== */
+
+@media (max-width: 768px) {
+
+    .footer {
+        padding: 40px 25px 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-column h2 {
+        font-size: 24px;
+    }
+
+    .footer-bottom {
+        margin-top: 30px;
+    }
+}
+
+.whatsapp-button {
+    display: block;
+    width: 100%;
+    background-color: #25D366;
+    color: white;
+    text-align: center;
+    padding: 14px;
+    margin-top: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+.whatsapp-button:hover {
+    background-color: #1DA851;
+    transform: translateY(-2px);
+}
+
+#backToTop {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: 0.3s ease;
+}
+
+#backToTop:hover {
+    background-color: #1e40af;
+    transform: translateY(-4px);
+}
+#propertyForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+#propertyForm input,
+#propertyForm select,
+#propertyForm textarea {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border-radius: 6px;
+}
+#loginForm,
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto;
+    box-sizing: border-box;
+}
+
+#loginForm input,
+#registerForm input {
+    width: 100%;
+    padding: 13px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+#loginForm label,
+#registerForm label {
+    font-weight: bold;
+    color: #333;
+}
+
+#loginForm button,
+#registerForm button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+}
+/* =====================================
+   FINAL HOUSEHUNTING PROPERTY CARD DESIGN
+===================================== */
+
+.property-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.09);
+    border: 1px solid #e8eef2;
+    transition: all 0.3s ease;
+    gap: 0;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.13);
+}
+
+/* PROPERTY PHOTO */
+
+.property-card .property-image {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    margin: 0;
+}
+
+.property-card .property-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+/* PROPERTY DETAILS */
+
+.property-card .property-info {
+    display: block;
+    position: static;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.property-card .property-info h3 {
+    color: #176b87;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.property-card .property-info p {
+    display: block;
+    position: static;
+    width: auto;
+    margin: 8px 0;
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* AVAILABILITY */
+
+.property-card .property-info .availability {
+    display: block;
+    position: static;
+    color: #198754;
+    font-weight: bold;
+    margin: 10px 0;
+    background: transparent;
+    padding: 0;
+}
+
+/* MONTHLY RENT */
+
+.property-card .property-info .price {
+    display: block;
+    position: static;
+    color: #176b87;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+/* VIEW DETAILS BUTTON */
+
+.property-card .view-button {
+    display: block;
+    position: static;
+    width: 100%;
+    padding: 13px;
+    margin: 12px 0 0;
+    border: none;
+    border-radius: 8px;
+    background: #176b87;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.property-card .view-button:hover {
+    background: #104f66;
+}
+
+/* MOBILE PROPERTY CARDS */
+
+@media (max-width: 768px) {
+
+    .property-card {
+        width: 100%;
+    }
+
+    .property-card .property-image {
+        height: 180px;
+    }
+
+    .property-card .property-info {
+        padding: 16px;
+    }
+
+}
+/* =====================================
+   HOUSEHUNTING HORIZONTAL PROPERTY CARDS
+===================================== */
+
+.property-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.property-card {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    min-height: 420px;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e8eef2;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.09);
+    transition: 0.3s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.13);
+}
+
+/* PROPERTY PHOTO ON THE LEFT */
+
+.property-card .property-image {
+    flex: 0 0 32%;
+    width: 32%;
+    min-height: 420px;
+    height: auto;
+    overflow: hidden;
+    background: #eaf3ff;
+    margin: 0;
+    position: relative;
+}
+
+.property-card .property-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* PROPERTY DETAILS ON THE RIGHT */
+
+.property-card .property-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 35px;
+    box-sizing: border-box;
+}
+
+.property-card .property-info h3 {
+    color: #176b87;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.property-card .property-info p {
+    position: static;
+    display: block;
+    margin: 8px 0;
+    color: #555;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.property-card .property-info .availability {
+    color: #198754;
+    font-weight: bold;
+}
+
+.property-card .property-info .price {
+    color: #176b87;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+/* VIEW DETAILS BUTTON */
+
+.property-card .view-button {
+    position: static;
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #176b87;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.property-card .view-button:hover {
+    background: #104f66;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 768px) {
+    .property-card {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .property-card .property-image {
+        flex: none;
+        width: 100%;
+        height: 240px;
+        min-height: 240px;
+    }
+
+    .property-card .property-info {
+        padding: 20px;
+    }
+
+    .property-card .property-info h3 {
+        font-size: 20px;
+    }
+}
+/* CONSISTENT PROPERTY CARD ALIGNMENT */
+
+.property-card {
+    min-height: 420px;
+    align-items: stretch;
+}
+
+.property-card .property-image {
+    height: 420px;
+    min-height: 420px;
+    flex-shrink: 0;
+}
+
+.property-card .property-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.property-card .property-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.property-card .view-button {
+    margin-top: auto;
+}
+
+/* MOBILE ADJUSTMENT */
+
+@media (max-width: 768px) {
+    .property-card {
+        min-height: auto;
+    }
+
+    .property-card .property-image {
+        height: 240px;
+        min-height: 240px;
+    }
+
+    .property-card .view-button {
+        margin-top: 15px;
+    }
+}
+/* =====================================
+   MY VIEWING REQUESTS SECTION
+===================================== */
+
+.viewing-requests-section {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #f5f8fc;
+    border-radius: 14px;
+}
+
+.viewing-requests-section h2 {
+    color: #176b87;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.viewing-requests-section > p {
+    color: #666;
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+/* REFRESH BUTTON */
+
+#loadMyRequestsButton {
+    background: #176b87;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+#loadMyRequestsButton:hover {
+    background: #104f66;
+}
+
+/* REQUEST CARDS */
+
+.viewing-request-card {
+    background: white;
+    padding: 24px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border: 1px solid #e2eaf0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: 0.3s ease;
+}
+
+.viewing-request-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.10);
+}
+
+.viewing-request-card h3 {
+    color: #176b87;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.viewing-request-card p {
+    color: #555;
+    font-size: 15px;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+/* REQUEST STATUS LABELS */
+
+.viewing-request-card .request-status {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.request-status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.about
+.request-status.accepted {
+    background: #fce4ec;
+    color: #c2185b;
+}
+.request-status.rejected {
+    background: #f8d7da;
+    color: #842029;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .viewing-requests-section {
+        margin: 25px 12px;
+        padding: 20px;
+    }
+
+    .viewing-requests-section h2 {
+        font-size: 23px;
+    }
+
+    .viewing-request-card {
+        padding: 18px;
+    }
+
+    .viewing-request-card h3 {
+        font-size: 19px;
+    }
+
+    #loadMyRequestsButton {
+        width: 100%;
+    }
+}
+#viewingNotification p {
+    color: #c2185b;
+    font-weight: bold;
+    font-size: 16px;
+    background-color: #fce4ec;
+    padding: 14px 18px;
+    border-radius: 8px;
+    border-left: 5px solid #c2185b;
+    margin-bottom: 12px;
+}
