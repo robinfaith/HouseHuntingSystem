@@ -3,7 +3,7 @@
 // ========================================
 
 // API address
-const API_URL = "http://https://househuntingsystem.onrender.com/api";
+const API_URL = "http://https://househunting-api-c2ms.onrender.com/api";
 
 // ========================================
 // 1. GLOBAL VARIABLES
@@ -356,7 +356,7 @@ function displayProperties(propertyList) {
 
         // RETRIEVE THE LANDLORD'S SELECTED COVER PHOTO
         fetch(
-            "http://https://househuntingsystem.onrender.com/api/properties/" +
+            "http://https://househunting-api-c2ms.onrender.com/api/properties/" +
             property.property_id + "/media"
         )
         .then(function(response) {
@@ -377,7 +377,7 @@ function displayProperties(propertyList) {
 
             if (coverPhoto) {
                 propertyImage.src =
-                    "http://https://househuntingsystem.onrender.com" + coverPhoto.file_path;
+                    "http://https://househunting-api-c2ms.onrender.com" + coverPhoto.file_path;
             }
 
         })
@@ -502,7 +502,7 @@ function openPropertyPhotoViewer(photos, startIndex) {
     function displayPhoto() {
 
         image.src =
-            "http://https://househuntingsystem.onrender.com" +
+            "http://https://househunting-api-c2ms.onrender.com" +
             photos[currentIndex].file_path;
 
         counter.textContent =
@@ -592,7 +592,7 @@ async function loadPropertyMedia(propertyId) {
     try {
 
         const response = await fetch(
-            "http://https://househuntingsystem.onrender.com/api/properties/" +
+            "http://https://househunting-api-c2ms.onrender.com/api/properties/" +
             propertyId + "/media"
         );
 
@@ -622,7 +622,7 @@ if (photoItems.length > 0) {
     if (mainImage) {
 
         mainImage.src =
-            "http://https://househuntingsystem.onrender.com" + photoItems[0].file_path;
+            "http://https://househunting-api-c2ms.onrender.com" + photoItems[0].file_path;
 
         mainImage.style.display = "block";
 
@@ -638,7 +638,7 @@ if (photoItems.length > 0) {
         data.media.forEach(function(item) {
 
             const mediaUrl =
-                "http://https://househuntingsystem.onrender.com" + item.file_path;
+                "http://https://househunting-api-c2ms.onrender.com" + item.file_path;
 
             if (item.media_type === "image") {
 
