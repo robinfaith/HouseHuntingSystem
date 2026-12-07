@@ -319,7 +319,7 @@
 
 <script>
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://househunting-api-c2ms.onrender.com/api";
 
 function logout() {
 
@@ -574,7 +574,7 @@ async function loadLandlordPropertyMedia(propertyId, gallery) {
             photoBox.className = "landlord-photo";
 
             const image = document.createElement("img");
-            image.src = "http://localhost:5000" + photo.file_path;
+            image.src = "https://househunting-api-c2ms.onrender.com" + photo.file_path;
             image.alt = "Property photo";
 
             image.style.width = "150px";
@@ -970,7 +970,7 @@ async function loadViewingRequests() {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/properties/viewing-requests/landlord",
+            "https://househunting-api-c2ms.onrender.com/api/properties/viewing-requests/landlord",
             {
                 method: "GET",
                 headers: {
@@ -1075,7 +1075,7 @@ async function updateViewingRequest(requestId, status) {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/properties/viewing-requests/" + requestId + "/status",
+            "https://househunting-api-c2ms.onrender.com/api/properties/viewing-requests/" + requestId + "/status",
             {
                 method: "PATCH",
                 headers: {
