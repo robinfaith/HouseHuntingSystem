@@ -61,7 +61,7 @@ if (!container) {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/properties/${propertyId}/3d-models`
+                `https://househunting-api-c2ms.onrender.com/api/properties/${propertyId}/3d-models`
             );
 
             if (!response.ok) {
@@ -73,7 +73,7 @@ if (!container) {
             const data = await response.json();
 
             const modelUrl =
-                `http://localhost:5000${data.model.model_url}`;
+                `https://househunting-api-c2ms.onrender.com${data.model.model_url}`;
 
             loader.load(
                 modelUrl,
