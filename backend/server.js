@@ -12,7 +12,9 @@ console.log('Property routes loaded:', propertyRoutes.stack.map(route => ({
     path: route.route?.path,
     methods: route.route?.methods
 })));
-app.use(cors());
+app.use(cors({
+    origin: 'https://househunting-frontend.onrender.com'
+}));
 app.use(express.json());
 app.use((req, res, next) => {
     console.log('Incoming request:', req.method, req.url);
